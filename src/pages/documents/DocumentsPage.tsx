@@ -1,5 +1,6 @@
 import React from 'react';
 import { FileText, Upload, Download, Trash2, Share2 } from 'lucide-react';
+import { PageHeader } from '../../components/layout/PageHeader';
 import { Card, CardHeader, CardBody } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
@@ -41,21 +42,18 @@ const documents = [
 
 export const DocumentsPage: React.FC = () => {
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Documents</h1>
-          <p className="text-gray-600">Manage your startup's important files</p>
-        </div>
-        
-        <Button leftIcon={<Upload size={18} />}>
-          Upload Document
-        </Button>
-      </div>
-      
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+    <div className="page-content">
+      <PageHeader
+        title="Documents"
+        description="Manage your startup's important files"
+        action={
+          <Button leftIcon={<Upload size={18} />}>Upload Document</Button>
+        }
+      />
+
+      <div className="grid-sidebar-main">
         {/* Storage info */}
-        <Card className="lg:col-span-1">
+        <Card className="sidebar-col h-fit">
           <CardHeader>
             <h2 className="text-lg font-medium text-gray-900">Storage</h2>
           </CardHeader>
@@ -95,7 +93,7 @@ export const DocumentsPage: React.FC = () => {
         </Card>
         
         {/* Document list */}
-        <div className="lg:col-span-3">
+        <div className="main-col">
           <Card>
             <CardHeader className="flex justify-between items-center">
               <h2 className="text-lg font-medium text-gray-900">All Documents</h2>

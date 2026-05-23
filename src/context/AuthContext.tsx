@@ -116,15 +116,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Mock reset password function
   const resetPassword = async (token: string, newPassword: string): Promise<void> => {
     try {
+      if (newPassword.length < 8) {
+        throw new Error('Password must be at least 8 characters');
+      }
+
       // Simulate API call delay
       await new Promise(resolve => setTimeout(resolve, 1000));
-      
+
       // Verify token
       const storedToken = localStorage.getItem(RESET_TOKEN_KEY);
       if (token !== storedToken) {
         throw new Error('Invalid or expired reset token');
       }
-      
+
       // In a real app, this would update the user's password in the database
       localStorage.removeItem(RESET_TOKEN_KEY);
       toast.success('Password reset successfully');
@@ -169,6 +173,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const validateCredentials = async (
+    email: string,
+    password: string,
+    role: UserRole,
+  ): Promise<boolean> => {
+    await new Promise(resolve => setTimeout(resolve, 600));
+    const foundUser = users.find(u => u.email === email && u.role === role);
+    if (!foundUser) {
+      throw new Error('Invalid credentials or user not found');
+    }
+    if (password.length < 6) {
+      throw new Error('Password must be at least 6 characters');
+    }
+    return true;
+  };
+
   const value = {
     user,
     login,
@@ -177,8 +197,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     forgotPassword,
     resetPassword,
     updateProfile,
+    validateCredentials,
     isAuthenticated: !!user,
-    isLoading
+    isLoading,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

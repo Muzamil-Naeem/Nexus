@@ -7,6 +7,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   startAdornment?: React.ReactNode;
   endAdornment?: React.ReactNode;
   fullWidth?: boolean;
+  size?: 'sm' | 'md' | 'lg';
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(({
@@ -16,20 +17,30 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(({
   startAdornment,
   endAdornment,
   fullWidth = false,
+  size = 'md',
   className = '',
   ...props
 }, ref) => {
   
   const widthClass = fullWidth ? 'w-full' : '';
-  const errorClass = error ? 'border-error-500 focus:border-error-500 focus:ring-error-500' : 'border-gray-300 focus:border-primary-500 focus:ring-primary-500';
+  const errorClass = error 
+    ? 'border-error-500 focus:border-error-500 focus:ring-error-200' 
+    : 'border-gray-300 focus:border-primary-500 focus:ring-primary-200';
   
-  const inputBaseClass = `block rounded-md shadow-sm focus:ring-2 focus:ring-opacity-50 sm:text-sm ${errorClass}`;
+  const sizeClasses = {
+    sm: 'px-3 py-1.5 text-sm',
+    md: 'px-4 py-2 text-base',
+    lg: 'px-5 py-2.5 text-lg',
+  };
+  
+  const inputBaseClass = `block rounded-lg shadow-sm focus:ring-2 focus:ring-opacity-50 transition-all duration-200 ${errorClass} ${sizeClasses[size]}`;
   const adornmentClass = startAdornment ? 'pl-10' : '';
+  const endAdornmentClass = endAdornment ? 'pr-10' : '';
   
   return (
     <div className={`${widthClass} ${className}`}>
       {label && (
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="block text-sm font-medium text-gray-700 mb-1.5">
           {label}
         </label>
       )}
@@ -43,7 +54,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(({
         
         <input
           ref={ref}
-          className={`${inputBaseClass} ${adornmentClass} ${widthClass}`}
+          className={`${inputBaseClass} ${adornmentClass} ${endAdornmentClass} ${widthClass} border-2`}
           {...props}
         />
         
@@ -55,7 +66,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(({
       </div>
       
       {(error || helperText) && (
-        <p className={`mt-1 text-sm ${error ? 'text-error-500' : 'text-gray-500'}`}>
+        <p className={`mt-1.5 text-sm ${error ? 'text-error-500 font-medium' : 'text-gray-500'}`}>
           {error || helperText}
         </p>
       )}

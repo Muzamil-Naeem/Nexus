@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Search, Filter, MapPin } from 'lucide-react';
+import { PageHeader } from '../../components/layout/PageHeader';
 import { Input } from '../../components/ui/Input';
 import { Card, CardHeader, CardBody } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
@@ -50,15 +51,14 @@ export const InvestorsPage: React.FC = () => {
   };
   
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Find Investors</h1>
-        <p className="text-gray-600">Connect with investors who match your startup's needs</p>
-      </div>
-      
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Filters sidebar */}
-        <div className="space-y-6">
+    <div className="page-content">
+      <PageHeader
+        title="Find Investors"
+        description="Connect with investors who match your startup's needs"
+      />
+
+      <div className="grid-sidebar-main">
+        <div className="sidebar-col space-y-6">
           <Card>
             <CardHeader>
               <h2 className="text-lg font-medium text-gray-900">Filters</h2>
@@ -120,8 +120,7 @@ export const InvestorsPage: React.FC = () => {
           </Card>
         </div>
         
-        {/* Main content */}
-        <div className="lg:col-span-3 space-y-6">
+        <div className="main-col space-y-6">
           <div className="flex items-center gap-4">
             <Input
               placeholder="Search investors by name, interests, or keywords..."
@@ -139,7 +138,7 @@ export const InvestorsPage: React.FC = () => {
             </div>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid-responsive-2">
             {filteredInvestors.map(investor => (
               <InvestorCard
                 key={investor.id}

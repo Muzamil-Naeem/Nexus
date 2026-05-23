@@ -31,7 +31,7 @@ export const InvestorProfile: React.FC = () => {
   const isCurrentUser = currentUser?.id === investor.id;
   
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="page-content">
       {/* Profile header */}
       <Card>
         <CardBody className="sm:flex sm:items-start sm:justify-between p-6">
@@ -86,9 +86,9 @@ export const InvestorProfile: React.FC = () => {
         </CardBody>
       </Card>
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid-detail-3">
         {/* Main content - left side */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="detail-main space-y-6">
           {/* About */}
           <Card>
             <CardHeader>

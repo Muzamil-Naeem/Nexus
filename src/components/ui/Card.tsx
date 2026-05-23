@@ -13,12 +13,12 @@ export const Card: React.FC<CardProps> = ({
   onClick,
   hoverable = false,
 }) => {
-  const hoverableClass = hoverable ? 'transform hover:-translate-y-1 transition-transform duration-300 cursor-pointer' : '';
+  const hoverableClass = hoverable ? 'hover:shadow-hover hover:border-gray-200 transition-all duration-300 cursor-pointer' : '';
   const clickableClass = onClick ? 'cursor-pointer' : '';
   
   return (
     <div 
-      className={`bg-white rounded-lg shadow-md overflow-hidden ${hoverableClass} ${clickableClass} ${className}`}
+      className={`rounded-2xl bg-white shadow-card border border-gray-100 overflow-hidden ${hoverableClass} ${clickableClass} ${className}`}
       onClick={onClick}
     >
       {children}
@@ -36,7 +36,7 @@ export const CardHeader: React.FC<CardHeaderProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`px-6 py-4 border-b border-gray-200 ${className}`}>
+    <div className={`px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-slate-50 to-transparent ${className}`}>
       {children}
     </div>
   );
@@ -52,7 +52,7 @@ export const CardBody: React.FC<CardBodyProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`px-6 py-4 ${className}`}>
+    <div className={`px-6 py-5 ${className}`}>
       {children}
     </div>
   );
@@ -68,7 +68,7 @@ export const CardFooter: React.FC<CardFooterProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`px-6 py-4 border-t border-gray-200 ${className}`}>
+    <div className={`px-6 py-4 border-t border-gray-100 bg-gray-50 ${className}`}>
       {children}
     </div>
   );

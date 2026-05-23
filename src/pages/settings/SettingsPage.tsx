@@ -1,5 +1,6 @@
 import React from 'react';
 import { User, Lock, Bell, Globe, Palette, CreditCard } from 'lucide-react';
+import { PageHeader } from '../../components/layout/PageHeader';
 import { Card, CardHeader, CardBody } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -13,15 +14,14 @@ export const SettingsPage: React.FC = () => {
   if (!user) return null;
   
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
-        <p className="text-gray-600">Manage your account preferences and settings</p>
-      </div>
-      
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Settings navigation */}
-        <Card className="lg:col-span-1">
+    <div className="page-content">
+      <PageHeader
+        title="Settings"
+        description="Manage your account preferences and settings"
+      />
+
+      <div className="grid-sidebar-main">
+        <Card className="sidebar-col h-fit">
           <CardBody className="p-2">
             <nav className="space-y-1">
               <button className="flex items-center w-full px-3 py-2 text-sm font-medium text-primary-700 bg-primary-50 rounded-md">
@@ -58,7 +58,7 @@ export const SettingsPage: React.FC = () => {
         </Card>
         
         {/* Main settings content */}
-        <div className="lg:col-span-3 space-y-6">
+        <div className="main-col space-y-6">
           {/* Profile Settings */}
           <Card>
             <CardHeader>
@@ -82,7 +82,7 @@ export const SettingsPage: React.FC = () => {
                 </div>
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid-responsive-2">
                 <Input
                   label="Full Name"
                   defaultValue={user.name}

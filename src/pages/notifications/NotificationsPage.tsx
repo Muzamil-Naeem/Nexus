@@ -1,5 +1,6 @@
 import React from 'react';
 import { Bell, MessageCircle, UserPlus, DollarSign } from 'lucide-react';
+import { PageHeader } from '../../components/layout/PageHeader';
 import { Card, CardBody } from '../../components/ui/Card';
 import { Avatar } from '../../components/ui/Avatar';
 import { Badge } from '../../components/ui/Badge';
@@ -56,17 +57,16 @@ export const NotificationsPage: React.FC = () => {
   };
   
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Notifications</h1>
-          <p className="text-gray-600">Stay updated with your network activity</p>
-        </div>
-        
-        <Button variant="outline" size="sm">
-          Mark all as read
-        </Button>
-      </div>
+    <div className="page-content">
+      <PageHeader
+        title="Notifications"
+        description="Stay updated with your network activity"
+        action={
+          <Button variant="outline" size="sm">
+            Mark all as read
+          </Button>
+        }
+      />
       
       <div className="space-y-4">
         {notifications.map(notification => (

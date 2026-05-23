@@ -1,20 +1,21 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { getConversationsForUser } from '../../data/messages';
+import { PageHeader } from '../../components/layout/PageHeader';
 import { ChatUserList } from '../../components/chat/ChatUserList';
 // import { MessageCircle } from 'lucide-react';
 
 export const MessagesPage: React.FC = () => {
   const { user } = useAuth();
-  const navigate = useNavigate();
-  
+
   if (!user) return null;
   
   const conversations = getConversationsForUser(user.id);
   
   return (
-    <div className="h-[calc(100vh-8rem)] bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden animate-fade-in">
+    <div className="page-content">
+      <PageHeader title="Messages" description="Your conversations with investors and entrepreneurs" />
+    <div className="h-[calc(100vh-12rem)] card-base overflow-hidden">
       {conversations.length > 0 ? (
         <ChatUserList conversations={conversations} />
       ) : (
@@ -28,6 +29,7 @@ export const MessagesPage: React.FC = () => {
           </p>
         </div>
       )}
+    </div>
     </div>
   );
 };

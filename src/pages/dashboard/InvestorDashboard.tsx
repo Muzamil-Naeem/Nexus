@@ -1,26 +1,32 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Users, PieChart, Filter, Search, PlusCircle } from 'lucide-react';
+import { PageHeader } from '../../components/layout/PageHeader';
 import { Button } from '../../components/ui/Button';
 import { Card, CardBody, CardHeader } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Badge } from '../../components/ui/Badge';
 import { EntrepreneurCard } from '../../components/entrepreneur/EntrepreneurCard';
 import { useAuth } from '../../context/AuthContext';
-import { Entrepreneur } from '../../types';
 import { entrepreneurs } from '../../data/users';
 import { getRequestsFromInvestor } from '../../data/collaborationRequests';
+import { useMeetings } from '../../context/MeetingsContext';
+import { ConfirmedMeetingsPanel } from '../../components/schedule/ConfirmedMeetingsPanel';
+import { useWallet } from '../../context/WalletContext';
+import { WalletBalanceCard } from '../../components/payment/WalletBalanceCard';
+import { RoleBadge } from '../../components/dashboard/RoleBadge';
+import { QuickLinksGrid } from '../../components/dashboard/QuickLinksGrid';
 
 export const InvestorDashboard: React.FC = () => {
   const { user } = useAuth();
+  const { confirmedMeetings } = useMeetings();
+  const { balance } = useWallet();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedIndustries, setSelectedIndustries] = useState<string[]>([]);
-  
+
   if (!user) return null;
-  
-  // Get collaboration requests sent by this investor
+
   const sentRequests = getRequestsFromInvestor(user.id);
-  const requestedEntrepreneurIds = sentRequests.map(req => req.entrepreneurId);
   
   // Filter entrepreneurs based on search and industry filters
   const filteredEntrepreneurs = entrepreneurs.filter(entrepreneur => {
@@ -51,21 +57,23 @@ export const InvestorDashboard: React.FC = () => {
   };
   
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Discover Startups</h1>
-          <p className="text-gray-600">Find and connect with promising entrepreneurs</p>
-        </div>
-        
-        <Link to="/entrepreneurs">
-          <Button
-            leftIcon={<PlusCircle size={18} />}
-          >
-            View All Startups
-          </Button>
-        </Link>
-      </div>
+    <div className="page-content">
+      <PageHeader
+        title="Discover Startups"
+        description="Find and connect with promising entrepreneurs"
+        action={
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <RoleBadge />
+            <Link to="/entrepreneurs">
+              <Button leftIcon={<PlusCircle size={18} />}>View All Startups</Button>
+            </Link>
+          </div>
+        }
+      />
+
+      <WalletBalanceCard balance={balance} compact />
+
+      <QuickLinksGrid />
       
       {/* Filters and search */}
       <div className="flex flex-col md:flex-row gap-4">
@@ -101,7 +109,7 @@ export const InvestorDashboard: React.FC = () => {
       </div>
       
       {/* Stats summary */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid-stats-3">
         <Card className="bg-primary-50 border border-primary-100">
           <CardBody>
             <div className="flex items-center">
@@ -146,6 +154,8 @@ export const InvestorDashboard: React.FC = () => {
           </CardBody>
         </Card>
       </div>
+
+      <ConfirmedMeetingsPanel meetings={confirmedMeetings} />
       
       {/* Entrepreneurs grid */}
       <div>
@@ -156,7 +166,7 @@ export const InvestorDashboard: React.FC = () => {
           
           <CardBody>
             {filteredEntrepreneurs.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid-responsive-3">
                 {filteredEntrepreneurs.map(entrepreneur => (
                   <EntrepreneurCard
                     key={entrepreneur.id}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search, Book, MessageCircle, Phone, Mail, ExternalLink } from 'lucide-react';
+import { PageHeader } from '../../components/layout/PageHeader';
 import { Card, CardHeader, CardBody } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -25,11 +26,11 @@ const faqs = [
 
 export const HelpPage: React.FC = () => {
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Help & Support</h1>
-        <p className="text-gray-600">Find answers to common questions or get in touch with our support team</p>
-      </div>
+    <div className="page-content">
+      <PageHeader
+        title="Help & Support"
+        description="Find answers to common questions or get in touch with our support team"
+      />
       
       {/* Search */}
       <div className="max-w-2xl">
@@ -40,7 +41,7 @@ export const HelpPage: React.FC = () => {
         />
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid-responsive-3">
         {/* Quick links */}
         <Card>
           <CardBody className="text-center p-6">
@@ -124,7 +125,7 @@ export const HelpPage: React.FC = () => {
         </CardHeader>
         <CardBody>
           <form className="space-y-6 max-w-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid-responsive-2">
               <Input
                 label="Name"
                 placeholder="Your name"

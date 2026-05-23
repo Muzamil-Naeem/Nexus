@@ -1,6 +1,12 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
+import { MeetingsProvider } from './context/MeetingsContext';
+import { WalletProvider } from './context/WalletContext';
+import { TourProvider } from './context/TourContext';
+import { DocumentChamberPage } from './pages/chamber/DocumentChamberPage';
+import { PaymentsPage } from './pages/payments/PaymentsPage';
 
 // Layouts
 import { DashboardLayout } from './components/layout/DashboardLayout';
@@ -8,6 +14,8 @@ import { DashboardLayout } from './components/layout/DashboardLayout';
 // Auth Pages
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
+import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
+import { ResetPasswordPage } from './pages/auth/ResetPasswordPage';
 
 // Dashboard Pages
 import { EntrepreneurDashboard } from './pages/dashboard/EntrepreneurDashboard';
@@ -29,15 +37,22 @@ import { DealsPage } from './pages/deals/DealsPage';
 
 // Chat Pages
 import { ChatPage } from './pages/chat/ChatPage';
-
+import { SchedulePage } from './pages/schedule/SchedulePage';
+import { VideoCallPage } from './pages/video/VideoCallPage';
 function App() {
   return (
     <AuthProvider>
+      <MeetingsProvider>
+      <WalletProvider>
+      <Toaster position="top-right" toastOptions={{ duration: 3000 }} />
       <Router>
+        <TourProvider>
         <Routes>
           {/* Authentication Routes */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
           
           {/* Dashboard Routes */}
           <Route path="/dashboard" element={<DashboardLayout />}>
@@ -89,6 +104,23 @@ function App() {
             <Route index element={<ChatPage />} />
             <Route path=":userId" element={<ChatPage />} />
           </Route>
+
+          <Route path="/schedule" element={<DashboardLayout />}>
+            <Route index element={<SchedulePage />} />
+          </Route>
+
+          <Route path="/video" element={<DashboardLayout />}>
+            <Route index element={<VideoCallPage />} />
+            <Route path=":userId" element={<VideoCallPage />} />
+          </Route>
+
+          <Route path="/chamber" element={<DashboardLayout />}>
+            <Route index element={<DocumentChamberPage />} />
+          </Route>
+
+          <Route path="/payments" element={<DashboardLayout />}>
+            <Route index element={<PaymentsPage />} />
+          </Route>
           
           {/* Redirect root to login */}
           <Route path="/" element={<Navigate to="/login" replace />} />
@@ -96,12 +128,12 @@ function App() {
           {/* Catch all other routes and redirect to login */}
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
+        </TourProvider>
       </Router>
+      </WalletProvider>
+      </MeetingsProvider>
     </AuthProvider>
   );
 }
 
 export default App;
-
-
-// My Name is muzammil naeem

@@ -57,6 +57,38 @@ export interface CollaborationRequest {
   createdAt: string;
 }
 
+export type MeetingStatus = 'pending' | 'accepted' | 'declined';
+
+export interface AvailabilitySlot {
+  id: string;
+  userId: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  notes: string;
+  isAvailable: boolean;
+}
+
+export interface MeetingRequest {
+  id: string;
+  requesterId: string;
+  requesteeId: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  message: string;
+  status: MeetingStatus;
+  createdAt: string;
+}
+
+export interface MeetingEvent {
+  id: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  title: string;
+}
+
 export interface Document {
   id: string;
   name: string;
@@ -68,6 +100,45 @@ export interface Document {
   ownerId: string;
 }
 
+export type ChamberDocumentStatus = 'draft' | 'in_review' | 'signed';
+
+export interface ChamberDocument {
+  id: string;
+  title: string;
+  dealName: string;
+  ownerId: string;
+  status: ChamberDocumentStatus;
+  fileName: string;
+  fileType: string;
+  fileDataUrl: string;
+  signatureDataUrl?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type TransactionType = 'deposit' | 'withdraw' | 'transfer' | 'funding';
+export type TransactionStatus = 'completed' | 'pending' | 'failed';
+
+export interface WalletTransaction {
+  id: string;
+  userId: string;
+  type: TransactionType;
+  amount: number;
+  senderId: string;
+  receiverId: string;
+  senderName: string;
+  receiverName: string;
+  status: TransactionStatus;
+  description: string;
+  createdAt: string;
+}
+
+export interface Wallet {
+  userId: string;
+  balance: number;
+  currency: string;
+}
+
 export interface AuthContextType {
   user: User | null;
   login: (email: string, password: string, role: UserRole) => Promise<void>;
@@ -76,6 +147,7 @@ export interface AuthContextType {
   forgotPassword: (email: string) => Promise<void>;
   resetPassword: (token: string, newPassword: string) => Promise<void>;
   updateProfile: (userId: string, updates: Partial<User>) => Promise<void>;
+  validateCredentials: (email: string, password: string, role: UserRole) => Promise<boolean>;
   isAuthenticated: boolean;
   isLoading: boolean;
 }

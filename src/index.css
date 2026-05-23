@@ -1,3 +1,453 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ============================================
+   Root & Base Styles
+   ============================================ */
+:root {
+  color-scheme: light;
+  /* Typography scales */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui;
+  /* Color tokens */
+  --primary-600: #2563EB;
+  --secondary-600: #0D9488;
+  --accent-500: #F59E0B;
+  /* Shadows */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  --shadow-base: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply min-h-screen bg-slate-50 text-slate-900 antialiased font-sans;
+  line-height: 1.5;
+}
+
+/* ============================================
+   Typography Styles
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-feature-settings: 'liga' 1;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+h1 {
+  @apply text-4xl md:text-5xl tracking-tight;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  @apply text-3xl md:text-4xl;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  @apply text-2xl md:text-3xl;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+h4 {
+  @apply text-xl md:text-2xl;
+  line-height: 1.4;
+}
+
+h5 {
+  @apply text-lg md:text-xl;
+  line-height: 1.5;
+}
+
+h6 {
+  @apply text-base md:text-lg;
+  line-height: 1.5;
+}
+
+p {
+  line-height: 1.6;
+}
+
+a {
+  @apply text-primary-600 hover:text-primary-700 transition-colors duration-200 underline-offset-2;
+}
+
+strong, b {
+  font-weight: 600;
+}
+
+em, i {
+  font-style: italic;
+}
+
+/* ============================================
+   Text Utilities
+   ============================================ */
+.text-display-lg {
+  @apply text-5xl font-bold leading-tight;
+  letter-spacing: -0.02em;
+}
+
+.text-display-md {
+  @apply text-4xl font-bold leading-tight;
+  letter-spacing: -0.02em;
+}
+
+.text-display-sm {
+  @apply text-3xl font-bold leading-snug;
+  letter-spacing: -0.015em;
+}
+
+.text-heading-lg {
+  @apply text-2xl font-bold leading-snug;
+  letter-spacing: -0.01em;
+}
+
+.text-heading-md {
+  @apply text-xl font-semibold leading-normal;
+}
+
+.text-heading-sm {
+  @apply text-lg font-semibold leading-normal;
+}
+
+.text-body-lg {
+  @apply text-base leading-relaxed;
+}
+
+.text-body-md {
+  @apply text-sm leading-relaxed;
+}
+
+.text-body-sm {
+  @apply text-xs leading-relaxed;
+}
+
+.text-label-lg {
+  @apply text-sm font-medium;
+  letter-spacing: 0.005em;
+}
+
+.text-label-md {
+  @apply text-xs font-medium;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================
+   Card & Container Styles
+   ============================================ */
+.card-base {
+  @apply rounded-2xl bg-white shadow-card border border-gray-100;
+}
+
+.card-interactive {
+  @apply card-base transition-all duration-300 hover:shadow-hover hover:border-gray-200;
+}
+
+.card-elevated {
+  @apply rounded-2xl bg-white shadow-lg border border-gray-100;
+}
+
+/* ============================================
+   Button & Interactive Elements Base
+   ============================================ */
+.btn-base {
+  @apply inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200;
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+}
+
+.btn-sm {
+  @apply text-sm px-3 py-1.5;
+}
+
+.btn-md {
+  @apply text-sm px-4 py-2;
+}
+
+.btn-lg {
+  @apply text-base px-5 py-2.5;
+}
+
+/* ============================================
+   Form Elements Base
+   ============================================ */
+.input-base {
+  @apply block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base;
+  @apply transition-all duration-200 shadow-sm;
+  @apply focus:border-primary-600 focus:ring-2 focus:ring-primary-100;
+  @apply disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed;
+}
+
+.label-base {
+  @apply block text-sm font-medium text-gray-700 mb-1.5;
+}
+
+/* ============================================
+   Layout & Spacing Utilities
+   ============================================ */
+.container-flush {
+  @apply w-full px-4 md:px-6 lg:px-8;
+}
+
+.grid-responsive-2 {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+.grid-responsive-3 {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+.grid-responsive-4 {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+.grid-stats-3 {
+  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4;
+}
+
+.grid-stats-4 {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4;
+}
+
+.grid-sidebar-main {
+  @apply grid grid-cols-1 lg:grid-cols-4 gap-6;
+}
+
+.sidebar-col {
+  @apply lg:col-span-1;
+}
+
+.main-col {
+  @apply lg:col-span-3;
+}
+
+.grid-detail-3 {
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-6;
+}
+
+.detail-main {
+  @apply lg:col-span-2;
+}
+
+.detail-aside {
+  @apply lg:col-span-1;
+}
+
+.page-content {
+  @apply space-y-6 animate-fade-in;
+}
+
+.page-content-lg {
+  @apply space-y-8 animate-fade-in;
+}
+
+.auth-shell {
+  @apply min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8;
+}
+
+.auth-card {
+  @apply bg-white py-8 px-4 shadow-card border border-gray-100 sm:rounded-2xl sm:px-10;
+}
+
+.role-toggle {
+  @apply py-3 px-4 border-2 rounded-lg flex items-center justify-center transition-all duration-200 font-medium text-sm;
+}
+
+.role-toggle-active {
+  @apply border-primary-500 bg-primary-50 text-primary-700;
+}
+
+.role-toggle-inactive {
+  @apply border-gray-300 text-slate-700 hover:bg-slate-50 hover:border-gray-400;
+}
+
+/* ============================================
+   React Calendar Customization
+   ============================================ */
+.react-calendar {
+  width: 100%;
+  border: none;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: var(--shadow-card);
+  border: 1px solid #E5E7EB;
+  font-family: var(--font-sans);
+}
+
+.react-calendar__navigation {
+  display: flex;
+  margin-bottom: 1.5rem;
+}
+
+.react-calendar__navigation button {
+  color: #0F172A;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.react-calendar__navigation button:hover {
+  background-color: #F3F4F6;
+}
+
+.react-calendar__navigation button.react-calendar__navigation__prev,
+.react-calendar__navigation button.react-calendar__navigation__next {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  padding: 0.5rem;
+}
+
+.react-calendar__month-view {
+  padding: 1rem;
+}
+
+.react-calendar__month-view__weekdays {
+  display: flex;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.react-calendar__month-view__weekdays__weekday {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #6B7280;
+  padding: 0.5rem;
+}
+
+.react-calendar__month-view__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+
+.react-calendar__tile {
+  max-width: 100%;
+  padding: 0.75rem 0.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.react-calendar__tile:hover {
+  background-color: #F3F4F6;
+  color: #0F172A;
+}
+
+.react-calendar__tile--now {
+  @apply bg-primary-100 text-primary-700 font-semibold;
+}
+
+.react-calendar__tile--active {
+  @apply bg-primary-600 text-white font-semibold;
+}
+
+.react-calendar__tile--activeStartDate {
+  @apply bg-primary-100 text-primary-700;
+}
+
+.react-calendar__tile--disabled {
+  @apply text-gray-300 bg-gray-50 cursor-not-allowed;
+}
+
+.react-calendar__tile--hasActive {
+  @apply bg-primary-50;
+}
+
+.react-calendar__month-view__days__day--weekend {
+  color: #6B7280;
+}
+
+/* ============================================
+   Scrollbar Customization
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3F4F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* ============================================
+   Animation Utilities
+   ============================================ */
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.5s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Responsive Grid Utilities
+   ============================================ */
+@media (max-width: 640px) {
+  .sm\:hide-mobile {
+    display: none;
+  }
+}
+
+@media (min-width: 641px) {
+  .md\:hide-desktop {
+    display: none;
+  }
+}

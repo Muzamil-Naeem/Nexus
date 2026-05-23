@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Search, Filter, DollarSign, TrendingUp, Users, Calendar } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Search, Filter, DollarSign, TrendingUp, Users, Calendar, FileSignature } from 'lucide-react';
+import { PageHeader } from '../../components/layout/PageHeader';
 import { Card, CardHeader, CardBody } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -80,20 +82,23 @@ export const DealsPage: React.FC = () => {
   };
   
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Investment Deals</h1>
-          <p className="text-gray-600">Track and manage your investment pipeline</p>
-        </div>
-        
-        <Button>
-          Add Deal
-        </Button>
-      </div>
-      
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div className="page-content">
+      <PageHeader
+        title="Investment Deals"
+        description="Track and manage your investment pipeline"
+        action={
+          <div className="flex gap-2">
+            <Link to="/chamber">
+              <Button variant="outline" leftIcon={<FileSignature size={18} />}>
+                Document Chamber
+              </Button>
+            </Link>
+            <Button>Add Deal</Button>
+          </div>
+        }
+      />
+
+      <div className="grid-stats-4">
         <Card>
           <CardBody>
             <div className="flex items-center">
