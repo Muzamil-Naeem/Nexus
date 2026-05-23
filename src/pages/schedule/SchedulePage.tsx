@@ -35,6 +35,7 @@ export const SchedulePage: React.FC = () => {
       <PageHeader
         title="Meeting Schedule"
         description="Manage availability, send requests, and confirm meetings with your network."
+        info="Manage availability slots, view confirmed meetings, and send/respond to meeting requests. Use the calendar to pick dates and the panels to manage requests."
         size="large"
       />
 

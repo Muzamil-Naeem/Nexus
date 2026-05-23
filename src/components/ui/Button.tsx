@@ -10,6 +10,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
+  tooltip?: string;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -22,6 +23,7 @@ export const Button: React.FC<ButtonProps> = ({
   children,
   className = '',
   disabled,
+  tooltip,
   ...props
 }) => {
   // Base styles
@@ -59,11 +61,14 @@ export const Button: React.FC<ButtonProps> = ({
   const disabledClass = disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '';
   
   const combinedClassName = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${widthClass} ${loadingClass} ${disabledClass} ${className}`;
-  
+
+  const title = tooltip ?? (props['aria-label'] as string) ?? (typeof children === 'string' ? children : undefined);
+
   return (
     <button
       className={combinedClassName}
       disabled={disabled || isLoading}
+      title={title}
       {...props}
     >
       {isLoading && (

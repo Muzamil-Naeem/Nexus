@@ -25,7 +25,14 @@ export const ScheduleCalendar: React.FC<ScheduleCalendarProps> = ({
 }) => {
   const tileContent = ({ date, view }: { date: Date; view: string }) => {
     if (view !== 'month') return null;
-    const dayEvents = events.filter(event => isSameDay(parseISO(event.date), date));
+    const dayEvents = events.filter(event => {
+      try {
+        const eventDate = parseISO(event.date);
+        return isSameDay(eventDate, date);
+      } catch {
+        return false;
+      }
+    });
     if (dayEvents.length === 0) return null;
 
     const types = Array.from(new Set(dayEvents.map(e => e.type)));
@@ -65,7 +72,7 @@ export const ScheduleCalendar: React.FC<ScheduleCalendarProps> = ({
         onChange={value => onDateChange(value instanceof Date ? value : new Date())}
         value={selectedDate}
         tileContent={tileContent}
-        calendarType="US"
+        calendarType="iso8601"
         className="react-calendar"
       />
     </div>
